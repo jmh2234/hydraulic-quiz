@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b63">
+<meta name="description" content="液压与气压传动期末复习、刷题、错题本和记忆卡片">
+<link rel="manifest" href="manifest.webmanifest">
+<title>液压与气压传动·刷题助手</title>
+<style>
+:root{--blue:#173b63;--blue2:#24598c;--bg:#f3f6fa;--card:#fff;--ink:#172334;--muted:#66758a;--line:#e4eaf1;--green:#16845b;--red:#c33d4b;--gold:#a66b08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#173b63,#28659a);color:#fff;padding:22px 18px 20px;border-radius:0 0 22px 22px}
+header h1{font-size:21px;margin:0 0 7px}header p{font-size:13px;opacity:.85;margin:0}
+.wrap{max-width:820px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+.stat,.panel,.question,.flash{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat strong{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 4px;font-size:13px;color:var(--muted)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+h2{font-size:17px;margin:18px 2px 10px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.secondary{background:#eaf0f7;color:var(--blue)}.btn.outline{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:12px}
+.qtext{font-size:18px;line-height:1.55;font-weight:700;margin:8px 0 16px}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;font-size:14px;color:var(--ink)}
+.option.selected{border-color:var(--blue);background:#edf4fb}.option.correct{border-color:var(--green);background:#eaf7f1}.option.wrong{border-color:var(--red);background:#fff0f1}
+.feedback{padding:12px;border-radius:11px;margin-top:12px;font-size:14px;line-height:1.6}.good{background:#eaf7f1;color:#126344}.bad{background:#fff0f1;color:#9d2634}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{display:block;margin-bottom:6px}.answer{color:#34445a;font-size:14px;line-height:1.65}
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;text-align:center;margin:12px 0}
+.flash .front{font-size:20px;font-weight:700;line-height:1.5}.flash .back{font-size:15px;line-height:1.7;color:#34445a}
+.progress{height:7px;background:#e8edf3;border-radius:8px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:#2c8a68;width:0}
+footer{text-align:center;color:#8a96a6;font-size:11px;padding:22px 0}
+input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+@media(min-width:650px){.wrap{padding:20px}.tabs{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><h1>液压与气压传动 · 刷题助手</h1><p>知识记忆 · 随机练习 · 错题回顾 · 模拟测验</p></div></header>
+<main class="wrap">
+  <section class="stats">
+    <div class="stat"><strong id="doneCount">0</strong><span>累计答题</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>答题正确率</span></div>
+    <div class="stat"><strong id="wrongCount">0</strong><span>错题数量</span></div>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">首页</button>
+    <button class="tab" data-tab="quiz">刷题</button>
+    <button class="tab" data-tab="cards">记忆卡</button>
+    <button class="tab" data-tab="mistakes">错题本</button>
+    <button class="tab" data-tab="all">知识点</button>
+  </nav>
+  <section id="home">
+    <div class="panel">
+      <h2 style="margin-top:0">开始今天的复习</h2>
+      <p class="muted">题目根据你提供的《液压与气压期末考试》资料整理。当前内置20个核心知识点，后续可以继续扩充。</p>
+      <div class="row">
+        <button class="btn" onclick="startQuiz('all')">随机练习10题</button>
+        <button class="btn secondary" onclick="go('cards')">开始记忆</button>
+      </div>
+      <div class="progress"><i id="overallProgress"></i></div>
+      <p class="muted" id="progressText">已掌握标记：0 / 20</p>
+    </div>
+    <h2>专项练习</h2>
+    <div class="row">
+      <button class="btn outline" onclick="startQuiz('basics')">基础概念</button>
+      <button class="btn outline" onclick="startQuiz('pump')">液压泵</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn outline" onclick="startQuiz('valve')">阀与调速</button>
+      <button class="btn outline" onclick="startQuiz('pneumatic')">气压传动</button>
+    </div>
+    <h2>使用说明</h2>
+    <div class="panel muted">答题记录保存在当前设备的浏览器中。不同同学使用同一链接时，答题进度彼此独立，不会互相覆盖。清除浏览器数据可能导致本机记录丢失。</div>
+  </section>
+  <section id="quiz" class="hidden">
+    <div class="qtop"><span id="quizMode">随机练习</span><span id="quizNum">0 / 0</span></div>
+    <div class="question">
+      <div class="qtext" id="questionText"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn secondary" onclick="quitQuiz()">退出练习</button>
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+      </div>
+    </div>
+  </section>
+  <section id="cards" class="hidden">
+    <div class="qtop"><span>记忆卡片 · 先回忆再翻面</span><span id="cardNum"></span></div>
+    <div class="flash" onclick="flipCard()">
+      <div class="front" id="cardFront"></div>
+      <div class="back hidden" id="cardBack"></div>
+      <p class="muted" id="flipHint">点击卡片查看答案</p>
+    </div>
+    <div class="row">
+      <button class="btn secondary" onclick="rateCard(false)">× 没记住</button>
+      <button class="btn" onclick="rateCard(true)">✓ 已记住</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn outline" onclick="prevCard()">上一张</button>
+      <button class="btn outline" onclick="nextCard()">下一张</button>
+    </div>
+  </section>
+  <section id="mistakes" class="hidden">
+    <h2 style="margin-top:0">我的错题本</h2>
+    <p class="muted">答错的题目会自动收录。重新答对后仍保留记录，方便反复巩固。</p>
+    <button class="btn" onclick="startQuiz('mistakes')">重做错题</button>
+    <div id="mistakeList" style="margin-top:12px"></div>
+  </section>
+  <section id="all" class="hidden">
+    <h2 style="margin-top:0">全部知识点</h2>
+    <input type="search" id="search" placeholder="搜索知识点或关键词…" oninput="renderKnowledge()">
+    <div id="knowledgeList"></div>
+  </section>
+  <footer>本应用为个人复习工具 · 题目以老师提供的复习资料为依据</footer>
+</main>
+<script>
+const data = [
+["液压与气压传动的定义是什么？","利用液体或气体的压力能来传递动力、实现运动和控制的传动方式。","basics"],
+["液压与气压传动的两个工作特征是什么？","①工作压力取决于负载。②活塞运动速度只取决于输入流量的大小，与外负载无关。","basics"],
+["液压与气压传动系统主要由哪五部分组成？","能源装置、执行元件、控制元件、辅助元件、工作介质。","basics"],
+["液压传动的主要优点有哪些？","动力大、体积小、结构紧凑、工作平稳、易于快速启动制动和频繁换向、可无级调速、易于自动化和过载保护。","basics"],
+["液压传动的主要缺点有哪些？","不能保证严格传动比、能量损失大、对油温变化敏感、元件制造精度要求高且造价较贵、对油液污染敏感。","basics"],
+["油液温度升高，粘度如何变化？","油液温度升高时，粘度显著下降。","basics"],
+["选择液压油首先要考虑什么？","首先考虑粘度问题。","basics"],
+["帕斯卡原理是什么？","在密封容器内，施加于静止液体的压力可以等值地传递到液体各点。","basics"],
+["沿程压力损失的定义及特点是什么？","定义：等直径圆管中液体因粘性摩擦力产生的压力损失。特点：与管长、流速、粘度成正比，与管径平方成反比。","basics"],
+["什么是气蚀？","由于气穴造成的对金属表面的腐蚀作用。气泡破灭时局部高温高压会使金属表面疲劳、腐蚀和剥落。","basics"],
+["液压泵的作用是什么？","液压泵是动力元件，将原动机输入的机械能转换为压力能输出，为执行元件提供压力油。","pump"],
+["液压泵工作的三个基本条件是什么？","①形成若干个体积可变的密封工作腔；②有配流装置；③具备合适的吸油条件。","pump"],
+["液压泵的工作压力取决于什么？","液压泵工作时的出口压力，其大小取决于负载。","pump"],
+["限制齿轮泵工作能力的原因是什么？","径向不平衡力。","pump"],
+["齿轮泵的困油现象是什么？","两对轮齿同时啮合时，形成一个与吸油腔、压油腔均不相通的闭死容积。","pump"],
+["齿轮泵困油现象如何解决？","常用方法是在泵的前、后盖板或浮动轴套上开卸荷槽。","pump"],
+["双作用叶片泵有什么特点？","转子旋转一周，叶片在叶片槽内滑动两次，完成两次吸油和两次压油；只能做成定量泵。","pump"],
+["柱塞泵的优点及适用场合是什么？","额定压力高、结构紧凑、效率高、流量调节方便；适用于高压、大流量和流量需要调节的场合。","pump"],
+["什么是差动连接？运动特点是什么？","单杆活塞液压缸两腔同时通入压力油，利用两腔有效作用面积差产生推力；活塞杆伸出。","valve"],
+["溢流阀有哪些作用？","溢流稳压、安全保护、远程控制卸荷、在执行元件回油路上起背压作用。","valve"],
+["减压阀的作用是什么？","使部分回路获得一个比主油路压力低而且稳定的压力。","valve"],
+["减压阀阀门常开还是常闭？","资料记载：减压阀阀门常开。","valve"],
+["油温升高对流量稳定性有什么影响？","油温升高，油液黏度降低，流量 q 就会增大。","valve"],
+["节流口采用什么形式？为什么？","采用薄壁孔，因为薄壁孔受油温变化对流量的影响较小。","valve"],
+["节流阀进口节流调速回路适用于什么系统？","适用于低速轻载、负载变化不大、对稳定性要求不高的液压系统。","valve"],
+["进油与回油节流调速回路在负值负载能力上有何差异？","出口（回油）节流调速回路能承受负值负载；进口（进油）节流调速回路不能承受负值负载。","valve"],
+["气源装置的核心元件是什么？","气压发生装置，即空气压缩机。","pneumatic"],
+["气动三大件及安装顺序是什么？","分水过滤器 → 减压阀 → 油雾器，按进气方向安装。","pneumatic"],
+["换向阀按结构类型可分为哪几种？","滑阀式（常用）、转阀式和球阀式。","pneumatic"]
+];
+const opts = [
+["A. 利用液体或气体的压力能传递动力、实现运动和控制","B. 利用电能直接产生机械运动","C. 利用热能传递动力","D. 利用磁场传递动力"],
+["A. 压力取决于流速；速度取决于负载","B. 压力取决于负载；速度取决于输入流量","C. 压力和速度都只取决于温度","D. 压力和速度都与负载无关"],
+["A. 能源、执行、控制、辅助、工作介质","B. 电机、齿轮、轴承、机架、导线","C. 气缸、传感器、控制器、显示器、电源","D. 泵、阀、管路、油箱、滤芯"],
+["A. 不能调速","B. 结构庞大","C. 易于无级调速","D. 不能过载保护"],
+["A. 油温升高粘度显著下降","B. 油温升高粘度显著上升","C. 粘度不变","D. 与温度无关"],
+["A. 密封容器中静止液体压力等值传递","B. 液体压力只能向下传递","C. 压力随容器形状改变","D. 压力只能传到容器底部"],
+["A. 径向不平衡力","B. 电磁干扰","C. 空气阻力","D. 轴向磁力"],
+["A. 开卸荷槽","B. 增加油液温度","C. 封闭吸油口","D. 减小油箱容积"],
+["A. 一次吸油一次压油","B. 两次吸油两次压油，只能做定量泵","C. 只能做变量泵","D. 不产生压力"],
+["A. 分水过滤器—减压阀—油雾器","B. 油雾器—分水过滤器—减压阀","C. 减压阀—油雾器—分水过滤器","D. 减压阀—分水过滤器—油雾器"]
+];
+const answerIndex = [0,1,0,2,0,0,0,1,1,0];
+let state = JSON.parse(localStorage.getItem("hydroState")||'{"done":0,"right":0,"wrong":{},"known":[]}');
+let quiz=[],qi=0,selected=null,answered=false,cardIndex=0,flipped=false;
+function save(){localStorage.setItem("hydroState",JSON.stringify(state));updateStats()}
+function updateStats(){
+ document.getElementById("doneCount").textContent=state.done;
+ document.getElementById("wrongCount").textContent=Object.keys(state.wrong).length;
+ document.getElementById("accuracy").textContent=state.done?Math.round(state.right/state.done*100)+"%":"—";
+ document.getElementById("overallProgress").style.width=(state.known.length/data.length*100)+"%";
+ document.getElementById("progressText").textContent=`已掌握标记：${state.known.length} / ${data.length}`;
+}
+function go(tab){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(tab).classList.remove("hidden");
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="cards")renderCard();if(tab==="mistakes")renderMistakes();if(tab==="all")renderKnowledge();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function startQuiz(mode){
+ let pool=data.map((d,i)=>i);
+ if(mode!=="all"&&mode!=="mistakes")pool=pool.filter(i=>data[i][2]===mode);
+ if(mode==="mistakes")pool=pool.filter(i=>state.wrong[i]);
+ if(!pool.length){alert("这个分类暂时没有错题，继续加油！");return}
+ pool.sort(()=>Math.random()-.5);quiz=pool.slice(0,Math.min(10,pool.length));qi=0;go("quiz");
+ document.getElementById("quizMode").textContent=mode==="mistakes"?"错题重做":"随机练习";renderQuestion();
+}
+function renderQuestion(){
+ selected=null;answered=false;
+ let idx=quiz[qi],d=data[idx];
+ document.getElementById("quizNum").textContent=`${qi+1} / ${quiz.length}`;
+ document.getElementById("questionText").textContent=d[0];
+ let distractors=data.map((x,i)=>({a:x[1],i})).filter(x=>x.i!==idx).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.a);
+ let choices=[d[1],...distractors].sort(()=>Math.random()-.5);
+ let correct=choices.indexOf(d[1]);
+ document.getElementById("options").innerHTML=choices.map((o,i)=>`<button class="option" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+ document.querySelectorAll(".option").forEach(b=>b.onclick=()=>choose(+b.dataset.i,correct,idx));
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("nextBtn").disabled=true;
+ document.getElementById("nextBtn").textContent=qi===quiz.length-1?"查看结果":"下一题";
+}
+function choose(i,correct,idx){
+ if(answered)return;answered=true;selected=i;let right=i===correct;
+ state.done++;if(right)state.right++;else state.wrong[idx]=(state.wrong[idx]||0)+1;
+ save();
+ document.querySelectorAll(".option").forEach((b,n)=>{if(n===correct)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
+ document.getElementById("feedback").innerHTML=`<div class="feedback ${right?"good":"bad"}"><b>${right?"回答正确！":"回答错误"}</b><br>参考答案：${data[idx][1]}</div>`;
+ document.getElementById("nextBtn").disabled=false;
+}
+function nextQuestion(){if(!answered)return;if(qi<quiz.length-1){qi++;renderQuestion()}else{document.getElementById("questionText").textContent="本轮练习完成！";document.getElementById("options").innerHTML="";document.getElementById("feedback").innerHTML=`<div class="feedback good">本轮共完成 ${quiz.length} 题。累计正确率：${state.done?Math.round(state.right/state.done*100):0}%</div>`;document.getElementById("nextBtn").disabled=true;document.getElementById("nextBtn").textContent="已完成"}}
+function quitQuiz(){go("home")}
+function renderCard(){flipped=false;let d=data[cardIndex];document.getElementById("cardFront").textContent=d[0];document.getElementById("cardBack").textContent=d[1];document.getElementById("cardBack").classList.add("hidden");document.getElementById("flipHint").classList.remove("hidden");document.getElementById("cardNum").textContent=`${cardIndex+1} / ${data.length}`}
+function flipCard(){flipped=!flipped;document.getElementById("cardBack").classList.toggle("hidden",!flipped);document.getElementById("flipHint").classList.toggle("hidden",flipped)}
+function rateCard(known){let id=cardIndex;if(known&&!state.known.includes(id))state.known.push(id);if(!known)state.known=state.known.filter(x=>x!==id);save();nextCard()}
+function nextCard(){cardIndex=(cardIndex+1)%data.length;renderCard()}
+function prevCard(){cardIndex=(cardIndex-1+data.length)%data.length;renderCard()}
+function renderMistakes(){let ids=Object.keys(state.wrong);document.getElementById("mistakeList").innerHTML=ids.length?ids.map(i=>`<div class="item"><b>${data[i][0]}</b><div class="answer">${data[i][1]}</div><small class="muted">累计答错 ${state.wrong[i]} 次</small></div>`).join(""):'<div class="panel muted">还没有错题。开始练习后，答错的题目会自动出现在这里。</div>'}
+function renderKnowledge(){let q=(document.getElementById("search")?.value||"").trim().toLowerCase();document.getElementById("knowledgeList").innerHTML=data.map((d,i)=>({d,i})).filter(x=>(x.d[0]+x.d[1]).toLowerCase().includes(q)).map(x=>`<div class="item"><b>${x.i+1}. ${x.d[0]}</b><div class="answer">${x.d[1]}</div></div>`).join("")}
+updateStats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
