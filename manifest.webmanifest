@@ -1,0 +1,9 @@
+{
+  "name": "液压与气压传动刷题助手",
+  "short_name": "液压刷题",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#173b63",
+  "icons": []
+}
